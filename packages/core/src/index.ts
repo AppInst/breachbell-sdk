@@ -7,7 +7,7 @@
  *  - It never sends secrets: well-known sensitive keys are stripped from `details` before sending.
  */
 
-export const DEFAULT_ENDPOINT = "https://app.breachbell.com/api/ingest/v1/events";
+export const DEFAULT_ENDPOINT = "https://breachbell.dev/api/public/ingest/v1/events";
 export const SDK_VERSION = "0.1.0";
 
 export type Layer = 3 | 4 | 5;
