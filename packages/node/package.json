@@ -26,5 +26,14 @@
   },
   "devDependencies": {
     "@breachbell/core": "0.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AppInst/breachbell-sdk.git",
+    "directory": "packages/node"
+  },
+  "homepage": "https://breachbell.dev",
+  "publishConfig": {
+    "access": "public"
   }
 }

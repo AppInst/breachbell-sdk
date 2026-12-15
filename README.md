@@ -1,6 +1,6 @@
 # BreachBell SDK
 
-Add-ons that let [BreachBell](https://breachbell.com) see inside your site, so it can catch attacks that an outside scan can't. Each add-on is one of BreachBell's monitoring layers:
+Add-ons that let [BreachBell](https://breachbell.dev) see inside your site, so it can catch attacks that an outside scan can't. Each add-on is one of BreachBell's monitoring layers:
 
 | Layer | Package | Runs in | Key to use |
 | --- | --- | --- | --- |
