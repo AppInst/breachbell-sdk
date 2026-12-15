@@ -19,7 +19,7 @@ namespace BreachBell;
 final class BreachBell
 {
     public const VERSION = '0.1.0';
-    public const DEFAULT_ENDPOINT = 'https://app.breachbell.com/api/ingest/v1/events';
+    public const DEFAULT_ENDPOINT = 'https://breachbell.dev/api/public/ingest/v1/events';
 
     private const KEY_RE = '/^bb_sec_[0-9a-f]{32}$/';
     private const STATIC_RE = '/\.(js|mjs|css|map|png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|otf|eot|mp4|webm)$/i';
