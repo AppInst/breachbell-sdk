@@ -41,6 +41,8 @@ export interface NodeOptions {
 }
 
 const STATIC_RE = /\.(js|mjs|css|map|png|jpe?g|gif|svg|webp|avif|ico|woff2?|ttf|otf|eot|mp4|webm)$/i;
+/** Longest a serverless invocation waits for events to send when no `waitUntil` is available. */
+const FLUSH_WAIT_CAP_MS = 1500;
 const DEFAULT_IGNORE = ["/health", "/healthz", "/ready", "/readyz", "/live", "/livez", "/favicon.ico"];
 const SENSITIVE_QUERY_RE = /^(.*(token|key|secret|pass(word)?|auth|sig(nature)?|code|session).*)$/i;
 const SESSION_COOKIE_RE = /(^|;\s*)([^=;]*(session|sess|auth|token|sid|jwt)[^=;]*)=/i;
@@ -272,7 +274,9 @@ export class BreachBell {
         if (this.serverless) {
           const p = this.transport.flush();
           if (opts.waitUntil) opts.waitUntil(p);
-          else await p;
+          // Without waitUntil the runtime may stop as soon as we return, so wait, but never more than
+          // FLUSH_WAIT_CAP_MS: a slow or unreachable BreachBell must not slow the customer's function.
+          else await Promise.race([p, new Promise<void>((r) => setTimeout(r, FLUSH_WAIT_CAP_MS))]);
         }
       } catch {
         // never affect the response
