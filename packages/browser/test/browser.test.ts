@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { auth, describeDevice, flush, identify, init, shutdown } from "../src/index";
 
 const PUB = `bb_pub_${"d".repeat(32)}`;
@@ -13,9 +13,29 @@ function capture() {
   return { fetch: fn as unknown as typeof fetch, sent };
 }
 
+// Node 25+ defines its own global localStorage (undefined without --localstorage-file), which hides jsdom's.
+// Give every test a plain in-memory Storage so results are the same on every Node version.
+function memoryStorage(): Storage {
+  const m = new Map<string, string>();
+  return {
+    get length() {
+      return m.size;
+    },
+    clear: () => m.clear(),
+    getItem: (k: string) => (m.has(k) ? (m.get(k) as string) : null),
+    key: (i: number) => [...m.keys()][i] ?? null,
+    removeItem: (k: string) => void m.delete(k),
+    setItem: (k: string, v: string) => void m.set(k, String(v)),
+  };
+}
+
+beforeEach(() => {
+  vi.stubGlobal("localStorage", memoryStorage());
+});
+
 afterEach(async () => {
   await shutdown();
-  localStorage.clear();
+  vi.unstubAllGlobals();
 });
 
 describe("describeDevice", () => {
