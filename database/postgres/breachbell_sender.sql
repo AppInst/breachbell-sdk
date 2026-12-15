@@ -6,7 +6,7 @@
 -- Without Vault, use breachbell.set_key('bb_sec_…') instead (stored in a table only the owner can read).
 --
 -- Optional: point at a different endpoint
---   select breachbell.set_endpoint('https://app.breachbell.com/api/ingest/v1/events');
+--   select breachbell.set_endpoint('https://breachbell.dev/api/public/ingest/v1/events');
 
 create extension if not exists pg_net;
 create extension if not exists pg_cron;
@@ -62,7 +62,7 @@ language plpgsql security definer set search_path = '' as $$
 declare
   k text := breachbell.ingest_key();
   url text := coalesce((select value from breachbell.settings where name = 'endpoint'),
-                       'https://app.breachbell.com/api/ingest/v1/events');
+                       'https://breachbell.dev/api/public/ingest/v1/events');
   ids bigint[];
   events jsonb;
   req bigint;
