@@ -1,0 +1,23 @@
+{
+  "name": "breachbell-sdk",
+  "private": true,
+  "description": "BreachBell SDK monorepo: browser snippet, Node server middleware, PHP client and database audit add-ons.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/core",
+    "packages/browser",
+    "packages/node"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "jsdom": "^25.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
