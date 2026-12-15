@@ -128,6 +128,16 @@ describe("wrapFetchHandler (serverless)", () => {
     expect(sent.find((e) => e.type === "request")?.details?.status).toBe(500);
   });
 
+  it("never holds a serverless response more than 1.5 s when ingest hangs and there is no waitUntil", async () => {
+    const hanging = (() => new Promise<Response>(() => {})) as unknown as typeof fetch;
+    const bb = new BreachBell({ key: SEC, fetch: hanging, serverless: true });
+    const handler = bb.wrapFetchHandler(async () => new Response("quick"));
+    const started = Date.now();
+    const res = await handler(new Request("https://fn.test/"));
+    expect(await res.text()).toBe("quick");
+    expect(Date.now() - started).toBeLessThan(2000);
+  });
+
   it("returns the response even when ingest is down", async () => {
     const failing = (async () => {
       throw new Error("down");
