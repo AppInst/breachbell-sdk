@@ -62,6 +62,8 @@ Deno.serve(bb.wrapFetchHandler(async (req) => {
 }, { waitUntil: (p) => EdgeRuntime.waitUntil(p) }));
 ```
 
+Always pass `waitUntil` in serverless runtimes (`EdgeRuntime.waitUntil` on Supabase, `ctx.waitUntil` on Cloudflare, `waitUntil` from `@vercel/functions` on Vercel) so events are sent after your response. Without it, the wrapper waits at most 1.5 seconds for sending before returning.
+
 Report the events only your code knows about:
 
 ```ts
